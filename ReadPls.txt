@@ -1,0 +1,83 @@
+School Management System - StudyHive
+
+System Requirements
+- PHP 8.1 or higher
+- Composer
+- Node.js & NPM
+- SQLite (included)
+
+Quick Installation
+
+
+Install PHP dependencies**
+```bash
+composer install
+```
+
+**Install JavaScript dependencies**
+```bash
+npm install && npm run build
+```
+
+Set up environment**
+```bash
+copy .env.example .env
+php artisan key:generate
+```
+
+Set up database**
+```bash
+# Create database file
+type nul > database\database.sqlite
+php artisan migrate --seed
+```
+
+Start the server**
+```bash
+php artisan serve
+```
+
+Access the application**
+- URL: http://127.0.0.1:8000
+- Admin: admin@school.com / password
+- Teacher: teacher@school.com / password
+- Student: student@school.com / password
+
+Features
+
+ Admin Side
+- Teacher Management (CRUD, approve, activate/deactivate)
+- View all courses by teacher
+- User management
+
+Teacher Side
+- Course Management
+- Module Creation with content (videos, PDFs, text)
+- Assessment Creation
+- Grade Management
+- Messaging with students
+- Announcements
+
+Student Side
+- View enrolled courses
+- Submit assignments
+- Check grades
+- View announcements
+
+Project Structure
+============
+school-management-system/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── Admin/
+│   │   ├── Teacher/
+│   │   └── Student/
+│   └── Models/
+├── resources/views/
+│   ├── layouts/
+│   ├── dashboard/
+│   ├── admin/
+│   ├── teacher/
+│   └── student/
+└── routes/web.php
+=======================================
